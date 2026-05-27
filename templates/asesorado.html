@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Asesorado | Asesorías Impulsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+            </div>
+            <nav class="menu">
+                <a href="{{ url_for('asesorado_dashboard') }}" class="menu-item active"><i class="fa-solid fa-layer-group"></i> Dashboard</a>
+                <a href="#solicitar" class="menu-item"><i class="fa-solid fa-book"></i> Solicitar Asesoría</a>
+                <a href="#" class="menu-item"><i class="fa-regular fa-calendar-check"></i> Eventos</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-users"></i> Asesores</a>
+            </nav>
+            <div class="bottom-menu">
+                <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Configuración</a>
+                <a href="{{ url_for('logout') }}" class="menu-item sign-out" id="btn-cerrar-sesion-alumno"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="solicitar" class="config-card" style="margin-bottom: 30px;">
+                <h3><i class="fa-solid fa-plus-circle"></i> Solicitar Nueva Asesoría</h3>
+                <form id="form-solicitar-asesoria" class="form-row">
+                    <select id="select-asesor" class="form-control" required>
+                        <option value="">Selecciona un Asesor...</option>
+                        </select>
+                    <select id="select-tema" class="form-control" required>
+                        <option value="">Selecciona un Tema...</option>
+                        </select>
+                    <button type="submit" class="btn btn-accept" id="btn-enviar-solicitud">Solicitar</button>
+                </form>
+            </div>
+
+            <h1>Mis Asesorías</h1>
+            <table class="data-table" id="tabla-mis-asesorias">
+                <thead>
+                    <tr>
+                        <th>Asesor</th>
+                        <th>Tema</th>
+                        <th>Fecha y Hora</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-mis-asesorias">
+                    <tr>
+                        <td><strong>Asesor1</strong></td>
+                        <td><span class="tema-tag">Java Intermedio</span></td>
+                        <td>23 may 2026, 4:00 a.m.</td>
+                        <td><span class="status-badge status-pendiente"><i class="fa-regular fa-clock"></i> Pendiente</span></td>
+                        <td class="action-buttons">
+                            <button class="btn btn-decline btn-cancelar-solicitud" data-id-asesoria="2">
+                                <i class="fa-solid fa-xmark"></i> Cancelar
+                            </button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Asesor4</strong></td>
+                        <td><span class="tema-tag">Java Básico</span></td>
+                        <td>25 may 2026, 5:00 a.m.</td>
+                        <td><span class="status-badge status-aceptado"><i class="fa-solid fa-circle-check"></i> Confirmada</span></td>
+                        <td class="action-buttons">
+                            <button class="btn btn-accept">
+                                <i class="fa-solid fa-video"></i> Unirse
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

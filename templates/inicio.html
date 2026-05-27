@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Asesorías Impulsa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+  <nav style="display: flex; justify-content: space-between; width: 100%; padding: 20px;">
+    <div class="logo" style="font-weight: 700; color: var(--blue-dark); font-size: 24px;">
+      Asesorías Impulsa
+    </div>
+    <div class="menu" style="display: flex; gap: 15px; align-items: center;">
+      <a href="/inicio" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Inicio</a>
+      <a href="/nosotros" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Nosotros</a>
+      <a href="#" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Servicios</a>
+      <a href="/contacto" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Contacto</a>
+      <a href="/login" class="btn btn-accept">Inscribirme</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" style="display: flex; padding: 50px; background: white; border-radius: 20px; margin-bottom: 30px;">
+  <div class="hero-text" style="flex: 1; padding-right: 40px;">
+    <h1 style="border: none; font-size: 40px;">Tu futuro académico comienza aquí</h1>
+    <p style="color: var(--text-main); line-height: 1.6; margin-bottom: 20px;">
+      Cursos, regularizaciones y asesorías especializadas para prepararte en exámenes de admisión, mejorar tus calificaciones y alcanzar tus metas académicas.
+    </p>
+    <div class="hero-buttons action-buttons">
+      <a href="#" class="btn btn-accept">Explorar Cursos</a>
+      <a href="/contacto" class="btn btn-decline">Agenda tu lugar</a>
+    </div>
+  </div>
+  <div class="hero-card" style="flex: 1;">
+    <img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=1200&auto=format&fit=crop" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" alt="Estudiantes estudiando">
+    <div class="card-info config-card" style="margin-top: -30px; position: relative; z-index: 10; margin-left: 20px; width: max-content;">
+      <h2 style="color: var(--blue-dark); font-size: 24px; margin-bottom: 5px;">98% de éxito</h2>
+      <p style="color: var(--text-main); font-size: 14px;">Alumnos admitidos en universidades y preparatorias.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="copy empty-state">
+    © 2026 Asesorías Impulsa — Todos los derechos reservados.
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>¿Cómo deseas integrarte?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="config-card" style="width: 100%; max-width: 600px; margin: auto; text-align: center; padding: 50px;">
+    <h1 style="border: none;">¿Cómo deseas integrarte?</h1>
+
+    <div class="cards" style="display: flex; justify-content: center; gap: 30px; margin-top: 30px;">
+        
+        <a href="/registro_asesorado" style="text-decoration: none;">
+            <div class="card config-card" style="transition: transform 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
+                <div class="icon avatar" style="margin: auto; background-color: var(--beige); color: var(--blue-dark);"><i class="fa-solid fa-user-graduate"></i></div>
+                <h2 style="color: var(--blue-dark); margin-top: 15px; font-size: 20px;">Alumno</h2>
+            </div>
+        </a>
+
+        <a href="/registro_asesor" style="text-decoration: none;">
+            <div class="card config-card" style="transition: transform 0.2s; cursor: pointer;" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='none'">
+                <div class="icon avatar" style="margin: auto; background-color: var(--beige); color: var(--blue-dark);"><i class="fa-solid fa-user-tie"></i></div>
+                <h2 style="color: var(--blue-dark); margin-top: 15px; font-size: 20px;">Asesor</h2>
+            </div>
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

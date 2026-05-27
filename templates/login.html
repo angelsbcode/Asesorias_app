@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Asesorías Impulsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="config-card" style="width: 100%; max-width: 400px; margin: auto; padding: 40px;">
+    <h1 style="border: none; text-align: center;">Bienvenido</h1>
+
+    <form id="form-login" style="display: flex; flex-direction: column; gap: 15px;">
+        
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 5px;">
+            <label style="font-weight: 600; color: var(--blue-dark); font-size: 14px;">Identificador (Usuario o Email)</label>
+            <input type="text" id="login-identificador" class="form-control" placeholder="ej. petergamer246" required>
+        </div>
+
+        <div class="input-group" style="display: flex; flex-direction: column; gap: 5px;">
+            <label style="font-weight: 600; color: var(--blue-dark); font-size: 14px;">Contraseña</label>
+            <input type="password" id="login-contrasenia" class="form-control" placeholder="********" required>
+        </div>
+        
+        <div class="options" style="display: flex; justify-content: space-between; font-size: 13px; color: var(--text-main);">
+            <label><input type="checkbox"> Recordarme</label>
+            <a href="#" style="color: var(--blue-dark);">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button type="submit" id="btn-login" class="btn btn-accept" style="justify-content: center; padding: 12px; font-size: 15px; margin-top: 10px;">
+            Iniciar Sesión
+        </button>
+
+        <div class="register" style="text-align: center; font-size: 14px; margin-top: 15px;">
+            ¿No tienes cuenta? <a href="/integrarse" style="color: var(--blue-dark); font-weight: 600;">Regístrate aquí</a>
+        </div>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+</body>
+</html>

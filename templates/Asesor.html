@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Asesor | Asesorías Impulsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+            </div>
+            <nav class="menu">
+                <a href="{{ url_for('asesor_dashboard') }}" class="menu-item active"><i class="fa-solid fa-layer-group"></i> Dashboard</a>
+                <a href="{{ url_for('asesor_disponibilidad') }}" class="menu-item"><i class="fa-regular fa-calendar-check"></i> Disponibilidad</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-users"></i> Usuarios</a>
+                <a href="#" class="menu-item"><i class="fa-solid fa-chart-pie"></i> Estadísticas</a>
+            </nav>
+            <div class="bottom-menu">
+                <a href="#" class="menu-item"><i class="fa-solid fa-gear"></i> Configuración</a>
+                <a href="{{ url_for('logout') }}" class="menu-item sign-out" id="btn-cerrar-sesion"><i class="fa-solid fa-arrow-right-from-bracket"></i> Salir</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="config-card" style="margin-bottom: 30px;">
+                <h3><i class="fa-solid fa-money-bill-wave"></i> Mi Tarifa Actual</h3>
+                <form id="form-tarifa" class="form-row">
+                    <input type="number" id="input-tarifa" class="form-control" step="0.01" placeholder="Ej. 150.00" required>
+                    <button type="submit" class="btn btn-accept" id="btn-actualizar-tarifa">Actualizar Tarifa</button>
+                </form>
+            </div>
+
+            <h1>Asesorías Solicitadas</h1>
+            <table class="data-table" id="tabla-pendientes">
+                <thead>
+                    <tr>
+                        <th>Asesorado</th>
+                        <th>Tema</th>
+                        <th>Fecha y Hora</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-pendientes">
+                    <tr>
+                        <td><strong>Juan Pérez</strong></td>
+                        <td><span class="tema-tag">Matemáticas Discretas</span></td>
+                        <td>26 may 2026, 10:00 a.m.</td>
+                        <td><span class="status-badge status-pendiente"><i class="fa-regular fa-clock"></i> Pendiente</span></td>
+                        <td class="action-buttons">
+                            <button class="btn btn-accept btn-aceptar-asesoria" data-id-asesoria="1">
+                                <i class="fa-solid fa-check"></i> Aceptar
+                            </button>
+                            <button class="btn btn-decline btn-rechazar-asesoria" data-id-asesoria="1">
+                                <i class="fa-solid fa-xmark"></i> Declinar
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h1>Historial de Asesorías</h1>
+            <table class="data-table" id="tabla-realizadas">
+                <thead>
+                    <tr>
+                        <th>Asesorado</th>
+                        <th>Tema</th>
+                        <th>Fecha y Hora</th>
+                        <th>Estado Final</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-historial">
+                    </tbody>
+            </table>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
