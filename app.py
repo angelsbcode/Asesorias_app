@@ -6,7 +6,6 @@ import pymysql.err
 app = Flask(__name__)
 # Llave secreta necesaria para usar variables de sesión
 app.secret_key = 'tu_clave_secreta_super_segura' 
-session['nombre'] = user['nombre']
 
 # ==========================================
 # CONFIGURACIÓN DE BASE DE DATOS
@@ -50,6 +49,7 @@ def login():
         else:
             return redirect(url_for('asesorado_dashboard'))
     return render_template('login.html')
+
 
 @app.route('/integrarse')
 def integrarse():
@@ -109,6 +109,7 @@ def api_login():
             if user:
                 session['user_id'] = user['id_asesorado']
                 session['tipo_usuario'] = 'asesorado'
+                session['nombre'] = user['nombre'] # <-- ¡AQUÍ GUARDAMOS EL NOMBRE!
                 return jsonify({"success": True, "redirect": url_for('asesorado_dashboard')})
             
             # Intento 2: Si no fue asesorado, buscar si es un Asesor
@@ -118,16 +119,16 @@ def api_login():
             if user:
                 session['user_id'] = user['id_asesor']
                 session['tipo_usuario'] = 'asesor'
+                session['nombre'] = user['nombre'] # <-- ¡Y AQUÍ TAMBIÉN!
                 return jsonify({"success": True, "redirect": url_for('asesor_dashboard')})
             
-            # Intento 3: No se encontró en ninguna tabla o la contraseña está mal
             return jsonify({"success": False, "message": "Credenciales incorrectas o usuario inactivo."}), 401
 
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
     finally:
         conn.close()
-
+        
 @app.route('/api/registro/asesorado', methods=['POST'])
 def api_registro_asesorado():
     data = request.get_json()
