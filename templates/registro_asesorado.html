@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Alumno | Asesorías Impulsa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="config-card auth-wrapper">
+    <div class="auth-emoji">🎓</div>
+    <h1>Crear Cuenta</h1>
+    <p class="auth-subtitle">Regístrate como alumno y encuentra ayuda académica fácilmente.</p>
+
+    <form id="form-registro-asesorado">
+
+        <div class="input-group">
+            <label>Nombre completo</label>
+            <input type="text" id="reg-asesorado-nombre" class="form-control" placeholder="Ingresa tu nombre" required>
+        </div>
+
+        <div class="input-group">
+            <label>Correo electrónico</label>
+            <input type="email" id="reg-asesorado-email" class="form-control" placeholder="ejemplo@gmail.com" required>
+        </div>
+
+        <div class="input-group">
+            <label>Nombre de usuario</label>
+            <input type="text" id="reg-asesorado-usuario" class="form-control" placeholder="Usuario" required>
+        </div>
+
+        <div class="input-group">
+            <label>Contraseña</label>
+            <input type="password" id="reg-asesorado-contrasenia" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <div class="input-group">
+            <label>Confirmar contraseña</label>
+            <input type="password" id="reg-asesorado-confirmar" class="form-control" placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" id="btn-registrar-asesorado" class="btn btn-accept btn-full-width">
+            Registrarme
+        </button>
+
+        <div style="text-align: center; font-size: 14px; margin-top: 20px; color: var(--text-muted);">
+            ¿Ya tienes cuenta? <a href="/login" class="auth-link">Inicia sesión</a>
+        </div>
+    </form>
+</div>
+
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+
+</body>
+</html>

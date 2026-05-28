@@ -10,65 +10,74 @@
 <body>
 
 <header>
-  <nav style="display: flex; justify-content: space-between; width: 100%; padding: 20px;">
-    <div class="logo" style="font-weight: 700; color: var(--blue-dark); font-size: 24px;">
-      Asesorías Impulsa
-    </div>
-    <div class="menu" style="display: flex; gap: 15px; align-items: center;">
-      <a href="{{ url_for('inicio') }}" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Inicio</a>
-      <a href="{{ url_for('nosotros') }}" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Nosotros</a>
-      <a href="#" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Servicios</a>
-      <a href="{{ url_for('contacto') }}" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Contacto</a>
-      <a href="{{ url_for('login') }}" class="btn btn-accept">Inscribirme</a>
-    </div>
-  </nav>
+    <nav>
+        <div class="logo">Asesorías Impulsa</div>
+        <div class="menu">
+            <a href="{{ url_for('inicio') }}">Inicio</a>
+            <a href="{{ url_for('nosotros') }}">Nosotros</a>
+            <a href="#">Servicios</a>
+            <a href="{{ url_for('contacto') }}">Contacto</a>
+            <a href="{{ url_for('login') }}" class="btn btn-accept">Inscribirme</a>
+        </div>
+    </nav>
 </header>
 
-<section class="hero" style="text-align: center; padding: 40px;">
-    <h1 style="border: none;">Contáctanos</h1>
-    <p style="color: var(--text-main);">Estamos listos para ayudarte a alcanzar tus metas académicas.</p>
-</section>
+<div class="page-wrapper">
+    <section class="hero">
+        <h1>Contáctanos</h1>
+        <p>Estamos listos para ayudarte a alcanzar tus metas académicas.</p>
+    </section>
 
-<section class="contact-section" style="display: flex; gap: 30px; padding: 40px; background: white; border-radius: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 1200px; margin: auto;">
-    
-    <div class="contact-container" style="flex: 1; display: flex; flex-direction: column; gap: 30px;">
-        <div class="info config-card">
-            <h2 style="color: var(--blue-dark); margin-bottom: 15px;">Información</h2>
-            <p style="color: var(--text-main); margin-bottom: 10px;">📍 Monterrey, Nuevo León</p>
-            <p style="color: var(--text-main); margin-bottom: 10px;">📞 +52 81 0000 0000</p>
-            <p style="color: var(--text-main); margin-bottom: 10px;">✉ contacto@impulsa.com</p>
-            <p style="color: var(--text-main); margin-bottom: 10px;">🕒 Lunes a sábado de 9:00 AM a 7:00 PM</p>
-            <p style="color: var(--text-main); margin-top: 15px; font-size: 14px;">Nuestro equipo responderá tus dudas y te ayudará a encontrar el curso ideal para ti.</p>
+    <section class="section-container contact-grid">
+        
+        <div style="display: flex; flex-direction: column; gap: 30px;">
+            <div class="config-card contact-info">
+                <h2>Información</h2>
+                <p>📍 Monterrey, Nuevo León</p>
+                <p>📞 +52 81 0000 0000</p>
+                <p>✉ contacto@impulsa.com</p>
+                <p>🕒 Lunes a sábado de 9:00 AM a 7:00 PM</p>
+                <p style="color: var(--text-muted); margin-top: 20px; font-size: 14px;">Nuestro equipo responderá tus dudas y te ayudará a encontrar el curso ideal para ti.</p>
+            </div>
+
+            <form id="form-contacto" class="config-card">
+                <div class="input-group">
+                    <input type="text" id="contacto-nombre" class="form-control" placeholder="Nombre completo" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="contacto-email" class="form-control" placeholder="Correo electrónico" required>
+                </div>
+                <div class="input-group">
+                    <input type="tel" id="contacto-telefono" class="form-control" placeholder="Número telefónico">
+                </div>
+                <div class="input-group">
+                    <textarea id="contacto-mensaje" class="form-control" placeholder="Escribe tu mensaje" rows="4" required></textarea>
+                </div>
+                <button type="submit" id="btn-enviar-contacto" class="btn btn-accept" style="width: 100%; justify-content: center; padding: 14px;">Enviar mensaje</button>
+            </form>
         </div>
 
-        <form id="form-contacto" class="config-card" style="display: flex; flex-direction: column; gap: 15px;">
-            <input type="text" id="contacto-nombre" class="form-control" placeholder="Nombre completo" required>
-            <input type="email" id="contacto-email" class="form-control" placeholder="Correo electrónico" required>
-            <input type="tel" id="contacto-telefono" class="form-control" placeholder="Número telefónico">
-            <textarea id="contacto-mensaje" class="form-control" placeholder="Escribe tu mensaje" rows="4" required></textarea>
-            <button type="submit" id="btn-enviar-contacto" class="btn btn-accept" style="justify-content: center; padding: 12px;">Enviar mensaje</button>
-        </form>
-    </div>
+        <div class="config-card" style="padding: 20px;">
+            <h2 style="color: var(--orange-primary); margin-bottom: 20px; font-size: 24px; padding-left: 10px;">Ubicación</h2>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3589.3389669729127!2d-98.8899993!3d19.9457605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d199b73f4326ad%3A0x5aed2b67250350ee!2sUniversidad%20Polit%C3%A9cnica%20Metropolitana%20de%20Hidalgo!5e1!3m2!1ses-419!2smx!4v1779280399346!5m2!1ses-419!2smx" 
+                width="100%"
+                height="565" 
+                style="border:0; border-radius: 12px; background: #eee;" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
 
-    <div class="map config-card" style="flex: 1; padding: 20px;">
-        <h2 style="color: var(--blue-dark); margin-bottom: 15px;">Ubicación</h2>
-        <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3589.3389669729127!2d-98.8899993!3d19.9457605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d199b73f4326ad%3A0x5aed2b67250350ee!2sUniversidad%20Polit%C3%A9cnica%20Metropolitana%20de%20Hidalgo!5e1!3m2!1ses-419!2smx!4v1779280399346!5m2!1ses-419!2smx" 
-            width="100%"
-            height="450" 
-            style="border:0; border-radius: 12px;" 
-            allowfullscreen="" 
-            loading="lazy" 
-            referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-    </div>
-</section>
+    </section>
 
-<footer style="text-align: center; margin-top: 40px; padding: 20px; color: var(--text-main);">
-    <h3 style="color: var(--blue-dark);">Asesorías Impulsa</h3>
-    <p style="margin-bottom: 15px;">Educación moderna para estudiantes con grandes metas.</p>
-    <div class="copy empty-state">© 2026 Asesorías Impulsa</div>
-</footer>
+    <footer>
+        <h3 style="color: var(--orange-primary); margin-bottom: 10px; font-size: 20px;">Asesorías Impulsa</h3>
+        <p style="margin-bottom: 15px;">Educación moderna para estudiantes con grandes metas.</p>
+        <div class="copy empty-state" style="padding: 10px !important;">© 2026 Asesorías Impulsa</div>
+    </footer>
+</div>
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

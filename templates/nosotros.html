@@ -10,69 +10,61 @@
 <body>
 
 <header>
-  <nav style="display: flex; justify-content: space-between; width: 100%; padding: 20px;">
-    <div class="logo" style="font-weight: 700; color: var(--blue-dark); font-size: 24px;">
-      Asesorías Impulsa
-    </div>
-    <div class="menu" style="display: flex; gap: 15px; align-items: center;">
-      <a href="{{ url_for('inicio') }}" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Inicio</a>
-      <a href="{{ url_for('nosotros') }}" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Nosotros</a>
-      <a href="#" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Servicios</a>
-      <a href="{{ url_for('contacto') }}" style="color: var(--blue-dark); text-decoration: none; font-weight: 600;">Contacto</a>
+  <nav>
+    <div class="logo">Asesorías Impulsa</div>
+    <div class="menu">
+      <a href="{{ url_for('inicio') }}">Inicio</a>
+      <a href="{{ url_for('nosotros') }}">Nosotros</a>
+      <a href="#">Servicios</a>
+      <a href="{{ url_for('contacto') }}">Contacto</a>
       <a href="{{ url_for('login') }}" class="btn btn-accept">Inscribirme</a>
     </div>
   </nav>
 </header>
 
-<section class="hero" style="text-align: center; padding: 40px;">
-    <h1 style="border: none;">Conoce nuestra historia</h1>
-    <p style="color: var(--text-main); max-width: 600px; margin: auto;">
-        Ayudamos a estudiantes a desarrollar confianza, disciplina y habilidades académicas para lograr sus metas educativas.
-    </p>
-</section>
+<div class="page-wrapper">
+    <section class="hero">
+        <h1>Conoce nuestra historia</h1>
+        <p>Ayudamos a estudiantes a desarrollar confianza, disciplina y habilidades académicas para lograr sus metas educativas.</p>
+    </section>
 
-<section class="section" style="max-width: 1200px; margin: auto; padding: 20px;">
+    <section class="section-container">
+        
+        <div class="about-grid config-card">
+            <div class="about-text">
+                <h2>Más que asesorías</h2>
+                <p>En Asesorías Impulsa creemos que cada estudiante tiene un enorme potencial. Nuestro equipo de profesores especializados acompaña a los alumnos de forma cercana y personalizada.</p>
+                <p>Nos enfocamos en crear un ambiente moderno, dinámico y motivador donde aprender sea una experiencia agradable y efectiva.</p>
+                <p>Contamos con preparación para exámenes de admisión, regularizaciones, cursos intensivos y orientación académica.</p>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop" alt="Alumnos estudiando en clase">
+            </div>
+        </div>
 
-    <div class="about config-card" style="display: flex; gap: 40px; margin-bottom: 40px; align-items: center;">
-        <div style="flex: 1;">
-            <h2 style="color: var(--blue-dark); margin-bottom: 20px;">Más que asesorías</h2>
-            <p style="color: var(--text-main); line-height: 1.6; margin-bottom: 15px;">
-                En Asesorías Impulsa creemos que cada estudiante tiene un enorme potencial. Nuestro equipo de profesores especializados acompaña a los alumnos de forma cercana y personalizada.
-            </p>
-            <p style="color: var(--text-main); line-height: 1.6; margin-bottom: 15px;">
-                Nos enfocamos en crear un ambiente moderno, dinámico y motivador donde aprender sea una experiencia agradable y efectiva.
-            </p>
-            <p style="color: var(--text-main); line-height: 1.6;">
-                Contamos con preparación para exámenes de admisión, regularizaciones, cursos intensivos y orientación académica.
-            </p>
+        <div class="values-grid">
+            <div class="value-card config-card">
+                <h3>Misión</h3>
+                <p>Brindar educación accesible y de calidad para impulsar el crecimiento académico de nuestros estudiantes.</p>
+            </div>
+            <div class="value-card config-card">
+                <h3>Visión</h3>
+                <p>Ser una de las academias líderes reconocida por sus resultados y calidad educativa en todo el país.</p>
+            </div>
+            <div class="value-card config-card">
+                <h3>Valores</h3>
+                <p>Compromiso, empatía, excelencia académica y trabajo en equipo para alcanzar el éxito juntos.</p>
+            </div>
         </div>
-        <div style="flex: 1;">
-            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop" style="width: 100%; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);" alt="Alumnos en clase">
-        </div>
-    </div>
 
-    <div class="values" style="display: flex; gap: 20px; justify-content: space-between;">
-        <div class="value config-card" style="flex: 1; text-align: center;">
-            <h3 style="color: var(--blue-dark); justify-content: center;">Misión</h3>
-            <p style="color: var(--text-main); font-size: 14px;">Brindar educación accesible y de calidad para impulsar el crecimiento académico de nuestros estudiantes.</p>
-        </div>
-        <div class="value config-card" style="flex: 1; text-align: center;">
-            <h3 style="color: var(--blue-dark); justify-content: center;">Visión</h3>
-            <p style="color: var(--text-main); font-size: 14px;">Ser una de las academias líderes reconocida por sus resultados y calidad educativa.</p>
-        </div>
-        <div class="value config-card" style="flex: 1; text-align: center;">
-            <h3 style="color: var(--blue-dark); justify-content: center;">Valores</h3>
-            <p style="color: var(--text-main); font-size: 14px;">Compromiso, empatía, excelencia académica y trabajo en equipo.</p>
-        </div>
-    </div>
+    </section>
 
-</section>
-
-<footer style="text-align: center; margin-top: 40px; padding: 20px; color: var(--text-main);">
-    <h3 style="color: var(--blue-dark);">Asesorías Impulsa</h3>
-    <p style="margin-bottom: 15px;">Monterrey, Nuevo León | +52 81 0000 0000</p>
-    <div class="copy empty-state">© 2026 Asesorías Impulsa</div>
-</footer>
+    <footer>
+        <h3 style="color: var(--orange-primary); margin-bottom: 10px; font-size: 20px;">Asesorías Impulsa</h3>
+        <p style="margin-bottom: 15px;">Monterrey, Nuevo León | +52 81 0000 0000</p>
+        <div class="copy empty-state" style="padding: 10px !important;">© 2026 Asesorías Impulsa</div>
+    </footer>
+</div>
 
 <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

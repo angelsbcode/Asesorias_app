@@ -10,6 +10,7 @@
 </head>
 <body>
     <div class="dashboard-container">
+        
         <aside class="sidebar">
             <div class="profile-section">
                 <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
@@ -29,23 +30,34 @@
         <main class="main-content">
             <h1>Gestión de Horarios</h1>
             
-            <div class="config-card" style="margin-bottom: 30px;">
-                <h3><i class="fa-regular fa-calendar-plus"></i> Agregar Nuevo Horario</h3>
-                <form id="form-agregar-horario" class="form-row schedule-form">
-                    <select id="select-dia" class="form-control" required>
-                        <option value="">Día de la semana</option>
-                        <option value="Lunes">Lunes</option>
-                        <option value="Martes">Martes</option>
-                        <option value="Miércoles">Miércoles</option>
-                        <option value="Jueves">Jueves</option>
-                        <option value="Viernes">Viernes</option>
-                        <option value="Sábado">Sábado</option>
-                        <option value="Domingo">Domingo</option>
-                    </select>
-                    <input type="time" id="input-hora-inicio" class="form-control" required title="Hora de inicio">
-                    <input type="time" id="input-hora-fin" class="form-control" required title="Hora de fin">
+            <div class="config-card" style="margin-bottom: 40px;">
+                <h3 style="color: var(--orange-primary); margin-bottom: 20px; font-size: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-regular fa-calendar-plus"></i> Agregar Nuevo Horario
+                </h3>
+                
+                <form id="form-agregar-horario" class="form-row schedule-form" style="gap: 20px;">
+                    <div class="input-group" style="margin: 0; flex: 1;">
+                        <select id="select-dia" class="form-control" required>
+                            <option value="">Día de la semana</option>
+                            <option value="Lunes">Lunes</option>
+                            <option value="Martes">Martes</option>
+                            <option value="Miércoles">Miércoles</option>
+                            <option value="Jueves">Jueves</option>
+                            <option value="Viernes">Viernes</option>
+                            <option value="Sábado">Sábado</option>
+                            <option value="Domingo">Domingo</option>
+                        </select>
+                    </div>
                     
-                    <button type="submit" class="btn btn-accept" id="btn-guardar-horario">
+                    <div class="input-group" style="margin: 0; flex: 1;">
+                        <input type="time" id="input-hora-inicio" class="form-control" required title="Hora de inicio">
+                    </div>
+                    
+                    <div class="input-group" style="margin: 0; flex: 1;">
+                        <input type="time" id="input-hora-fin" class="form-control" required title="Hora de fin">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-accept" id="btn-guardar-horario" style="height: 42px;">
                         <i class="fa-solid fa-plus"></i> Añadir
                     </button>
                 </form>
@@ -61,19 +73,10 @@
                     </tr>
                 </thead>
                 <tbody id="tbody-horarios">
-                    <tr>
-                        <td><strong>Lunes</strong></td>
-                        <td>08:00</td>
-                        <td>10:00</td>
-                        <td class="action-buttons">
-                            <button class="btn btn-decline btn-eliminar-horario" data-id-horario="5">
-                                <i class="fa-solid fa-trash"></i> Eliminar
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
+                    </tbody>
             </table>
         </main>
+        
     </div>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>

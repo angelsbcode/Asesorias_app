@@ -9,32 +9,33 @@
 </head>
 <body>
 
-<div class="config-card" style="width: 100%; max-width: 400px; margin: auto; padding: 40px;">
-    <h1 style="border: none; text-align: center;">Bienvenido</h1>
+<div class="config-card" style="width: 100%; max-width: 420px;">
+    <h1>Bienvenido</h1>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 25px;">Ingresa a tu cuenta para continuar</p>
 
-    <form id="form-login" style="display: flex; flex-direction: column; gap: 15px;">
+    <form id="form-login">
         
-        <div class="input-group" style="display: flex; flex-direction: column; gap: 5px;">
-            <label style="font-weight: 600; color: var(--blue-dark); font-size: 14px;">Identificador (Usuario o Email)</label>
+        <div class="input-group">
+            <label>Identificador (Usuario o Email)</label>
             <input type="text" id="login-identificador" class="form-control" placeholder="ej. petergamer246" required>
         </div>
 
-        <div class="input-group" style="display: flex; flex-direction: column; gap: 5px;">
-            <label style="font-weight: 600; color: var(--blue-dark); font-size: 14px;">Contraseña</label>
-            <input type="password" id="login-contrasenia" class="form-control" placeholder="********" required>
+        <div class="input-group">
+            <label>Contraseña</label>
+            <input type="password" id="login-contrasenia" class="form-control" placeholder="••••••••" required>
         </div>
         
-        <div class="options" style="display: flex; justify-content: space-between; font-size: 13px; color: var(--text-main);">
-            <label><input type="checkbox"> Recordarme</label>
-            <a href="#" style="color: var(--blue-dark);">¿Olvidaste tu contraseña?</a>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+            <label style="display: flex; gap: 5px; cursor: pointer;"><input type="checkbox"> Recordarme</label>
+            <a href="#" style="color: var(--blue-accent); text-decoration: none; font-weight: 500;">¿Olvidaste tu contraseña?</a>
         </div>
 
-        <button type="submit" id="btn-login" class="btn btn-accept" style="justify-content: center; padding: 12px; font-size: 15px; margin-top: 10px;">
+        <button type="submit" id="btn-login" class="btn btn-accept" style="width: 100%; justify-content: center; padding: 14px; font-size: 16px;">
             Iniciar Sesión
         </button>
 
-        <div class="register" style="text-align: center; font-size: 14px; margin-top: 15px;">
-            ¿No tienes cuenta? <a href="/integrarse" style="color: var(--blue-dark); font-weight: 600;">Regístrate aquí</a>
+        <div style="text-align: center; font-size: 14px; margin-top: 20px; color: var(--text-muted);">
+            ¿No tienes cuenta? <a href="/integrarse" style="color: var(--orange-primary); font-weight: 600; text-decoration: none;">Regístrate aquí</a>
         </div>
     </form>
 </div>

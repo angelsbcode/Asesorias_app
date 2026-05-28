@@ -11,8 +11,11 @@
 <body>
     <div class="dashboard-container">
         <aside class="sidebar">
-            <div class="profile-section">
+            <div class="profile-section" style="flex-direction: column; align-items: center; gap: 15px;">
                 <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
+                <h3 style="color: var(--blue-dark); font-size: 16px; text-align: center; margin: 0;">
+                    {{ session.get('nombre', 'Asesor') }}
+                </h3>
             </div>
             <nav class="menu">
                 <a href="{{ url_for('asesor_dashboard') }}" class="menu-item active"><i class="fa-solid fa-layer-group"></i> Dashboard</a>
@@ -27,8 +30,11 @@
         </aside>
 
         <main class="main-content">
-            <div class="config-card" style="margin-bottom: 30px;">
-                <h3><i class="fa-solid fa-money-bill-wave"></i> Mi Tarifa Actual</h3>
+            
+            <div class="config-card" style="margin-bottom: 40px;">
+                <h3 style="color: var(--orange-primary); margin-bottom: 15px; font-size: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-money-bill-wave"></i> Mi Tarifa Actual
+                </h3>
                 <form id="form-tarifa" class="form-row">
                     <input type="number" id="input-tarifa" class="form-control" step="0.01" placeholder="Ej. 150.00" required>
                     <button type="submit" class="btn btn-accept" id="btn-actualizar-tarifa">Actualizar Tarifa</button>
@@ -47,21 +53,7 @@
                     </tr>
                 </thead>
                 <tbody id="tbody-pendientes">
-                    <tr>
-                        <td><strong>Juan Pérez</strong></td>
-                        <td><span class="tema-tag">Matemáticas Discretas</span></td>
-                        <td>26 may 2026, 10:00 a.m.</td>
-                        <td><span class="status-badge status-pendiente"><i class="fa-regular fa-clock"></i> Pendiente</span></td>
-                        <td class="action-buttons">
-                            <button class="btn btn-accept btn-aceptar-asesoria" data-id-asesoria="1">
-                                <i class="fa-solid fa-check"></i> Aceptar
-                            </button>
-                            <button class="btn btn-decline btn-rechazar-asesoria" data-id-asesoria="1">
-                                <i class="fa-solid fa-xmark"></i> Declinar
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
+                    </tbody>
             </table>
 
             <h1>Historial de Asesorías</h1>
@@ -75,7 +67,7 @@
                     </tr>
                 </thead>
                 <tbody id="tbody-historial">
-                    </tbody>
+                     </tbody>
             </table>
         </main>
     </div>

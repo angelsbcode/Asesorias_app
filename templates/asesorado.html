@@ -11,8 +11,11 @@
 <body>
     <div class="dashboard-container">
         <aside class="sidebar">
-            <div class="profile-section">
+            <div class="profile-section" style="flex-direction: column; align-items: center; gap: 15px;">
                 <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                <h3 style="color: var(--blue-dark); font-size: 16px; text-align: center; margin: 0;">
+                    {{ session.get('nombre', 'Alumno') }}
+                </h3>
             </div>
             <nav class="menu">
                 <a href="{{ url_for('asesorado_dashboard') }}" class="menu-item active"><i class="fa-solid fa-layer-group"></i> Dashboard</a>
@@ -27,16 +30,41 @@
         </aside>
 
         <main class="main-content">
-            <div id="solicitar" class="config-card" style="margin-bottom: 30px;">
-                <h3><i class="fa-solid fa-plus-circle"></i> Solicitar Nueva Asesoría</h3>
-                <form id="form-solicitar-asesoria" class="form-row">
-                    <select id="select-asesor" class="form-control" required>
-                        <option value="">Selecciona un Asesor...</option>
+            
+            <div id="solicitar" class="config-card" style="margin-bottom: 40px;">
+                <h3 style="color: var(--orange-primary); margin-bottom: 20px; font-size: 20px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fa-solid fa-plus-circle"></i> Solicitar Nueva Asesoría
+                </h3>
+                
+                <form id="form-solicitar-asesoria" style="display: flex; flex-direction: column; gap: 15px;">
+                    
+                    <div style="display: flex; gap: 15px;">
+                        <select id="select-asesor" class="form-control" required style="flex: 1;">
+                            <option value="">Selecciona un Asesor...</option>
                         </select>
-                    <select id="select-tema" class="form-control" required>
-                        <option value="">Selecciona un Tema...</option>
+                        
+                        <select id="select-tema" class="form-control" required style="flex: 1;">
+                            <option value="">Selecciona un Tema...</option>
                         </select>
-                    <button type="submit" class="btn btn-accept" id="btn-enviar-solicitud">Solicitar</button>
+                    </div>
+
+                    <div style="display: flex; gap: 15px;">
+                        <input type="date" id="input-fecha" class="form-control" required style="flex: 1;" title="Fecha de la asesoría">
+                        
+                        <select id="select-hora" class="form-control" required style="flex: 1;" disabled>
+                            <option value="">Selecciona un día primero...</option>
+                        </select>
+                    </div>
+                    
+                    <div id="info-horarios-asesor" style="display: none; background: var(--blue-light); padding: 15px; border-radius: 8px; font-size: 14px;">
+                        <strong style="color: var(--blue-accent);"><i class="fa-regular fa-clock"></i> Horarios disponibles del asesor:</strong>
+                        <ul id="lista-horarios" style="margin-top: 8px; padding-left: 20px; color: var(--text-main); line-height: 1.6;">
+                        </ul>
+                    </div>
+
+                    <button type="submit" class="btn btn-accept" id="btn-enviar-solicitud" style="width: fit-content; padding: 12px 24px; font-size: 15px; margin-top: 5px;">
+                        Solicitar Asesoría
+                    </button>
                 </form>
             </div>
 
@@ -52,29 +80,7 @@
                     </tr>
                 </thead>
                 <tbody id="tbody-mis-asesorias">
-                    <tr>
-                        <td><strong>Asesor1</strong></td>
-                        <td><span class="tema-tag">Java Intermedio</span></td>
-                        <td>23 may 2026, 4:00 a.m.</td>
-                        <td><span class="status-badge status-pendiente"><i class="fa-regular fa-clock"></i> Pendiente</span></td>
-                        <td class="action-buttons">
-                            <button class="btn btn-decline btn-cancelar-solicitud" data-id-asesoria="2">
-                                <i class="fa-solid fa-xmark"></i> Cancelar
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>Asesor4</strong></td>
-                        <td><span class="tema-tag">Java Básico</span></td>
-                        <td>25 may 2026, 5:00 a.m.</td>
-                        <td><span class="status-badge status-aceptado"><i class="fa-solid fa-circle-check"></i> Confirmada</span></td>
-                        <td class="action-buttons">
-                            <button class="btn btn-accept">
-                                <i class="fa-solid fa-video"></i> Unirse
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
+                    </tbody>
             </table>
         </main>
     </div>

@@ -1,10 +1,12 @@
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
 import pymysql
 import pymysql.cursors
+import pymysql.err
 
 app = Flask(__name__)
 # Llave secreta necesaria para usar variables de sesión
 app.secret_key = 'tu_clave_secreta_super_segura' 
+session['nombre'] = user['nombre']
 
 # ==========================================
 # CONFIGURACIÓN DE BASE DE DATOS
@@ -14,7 +16,7 @@ DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',
     'password': 'Pelusa12!', # Tu contraseña de MySQL
-    'db': 'EXPERT', # El nombre de tu base de datos
+    'database': 'EXPERT', # El nombre de tu base de datos
     'charset': 'utf8mb4',
     'cursorclass': pymysql.cursors.DictCursor
 }
@@ -91,8 +93,6 @@ def logout():
 # RUTAS API (ENDPOINTS PARA FETCH DESDE JS)
 # ==========================================
 
-# En app.py, reemplaza la función api_login con esto:
-
 @app.route('/api/login', methods=['POST'])
 def api_login():
     data = request.get_json()
@@ -139,7 +139,9 @@ def api_registro_asesorado():
             ))
         conn.commit()
         return jsonify({"success": True, "message": "Asesorado registrado con éxito."})
-    except Exception as e:
+    except pymysql.err.IntegrityError as e:
+        if e.args[0] == 1062: # Código de error estándar para registros duplicados (UNIQUE)
+            return jsonify({"success": False, "message": "El nombre de usuario o correo electrónico ya se encuentra registrado."}), 400
         return jsonify({"success": False, "error": str(e)}), 500
     finally:
         conn.close()
@@ -150,17 +152,79 @@ def api_registro_asesor():
     conn = get_db_connection()
     try:
         with conn.cursor() as cursor:
+            # 1. Registrar al asesor
             cursor.callproc('Registrar_Asesor', (
                 data['nombre'], data['email'], data['usuario'], data['tarifa'], data['contrasenia']
             ))
+            
+            # 2. Obtener el ID del asesor recién creado
+            cursor.execute("SELECT id_asesor FROM ASESOR WHERE email = %s", (data['email'],))
+            nuevo_asesor = cursor.fetchone()
+            
+            # 3. Insertar sus temas de dominio en la tabla 'repertorio'
+            if nuevo_asesor and 'temas' in data:
+                for id_tema in data['temas']:
+                    cursor.execute(
+                        "INSERT INTO repertorio (id_asesor, id_tema) VALUES (%s, %s)", 
+                        (nuevo_asesor['id_asesor'], id_tema)
+                    )
         conn.commit()
         return jsonify({"success": True, "message": "Asesor registrado con éxito."})
+    except pymysql.err.IntegrityError as e:
+        if e.args[0] == 1062:
+            return jsonify({"success": False, "message": "El nombre de usuario o correo electrónico ya está registrado."}), 400
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        conn.close()
+
+@app.route('/api/public/asesores/<int:id_asesor>/temas', methods=['GET'])
+def api_temas_por_asesor(id_asesor):
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cursor:
+            cursor.callproc('sp_obtener_temas_asesor', (id_asesor,))
+            temas = cursor.fetchall()
+        return jsonify({"success": True, "data": temas})
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        conn.close()
+
+@app.route('/api/public/asesores/<int:id_asesor>/horarios', methods=['GET'])
+def api_horarios_por_asesor(id_asesor):
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cursor:
+            cursor.callproc('sp_obtener_horarios', (id_asesor,))
+            horarios = cursor.fetchall()
+            # Asegurarse de que timedelta sea serializable si PyMySQL lo devuelve así
+            for h in horarios:
+                h['hora_inicio'] = str(h['hora_inicio'])
+                h['hora_fin'] = str(h['hora_fin'])
+        return jsonify({"success": True, "data": horarios})
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
     finally:
         conn.close()
 
 # 2. Gestión de Asesorías
+
+@app.route('/api/asesorado/asesorias', methods=['GET'])
+def api_obtener_asesorias_asesorado():
+    if 'user_id' not in session or session.get('tipo_usuario') != 'asesorado':
+        return jsonify({"error": "No autorizado"}), 403
+
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cursor:
+            cursor.callproc('sp_obtener_asesorias_asesorado', (session['user_id'],))
+            asesorias = cursor.fetchall()
+        return jsonify({"success": True, "data": asesorias})
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        conn.close()
+
 @app.route('/api/asesorias/solicitar', methods=['POST'])
 def api_solicitar_asesoria():
     if 'user_id' not in session or session.get('tipo_usuario') != 'asesorado':
@@ -170,8 +234,9 @@ def api_solicitar_asesoria():
     conn = get_db_connection()
     try:
         with conn.cursor() as cursor:
+            # Ahora enviamos 4 parámetros incorporando la fecha proveniente del HTML
             cursor.callproc('Solicitar_Asesoria', (
-                session['user_id'], data['id_asesor'], data['id_tema']
+                session['user_id'], data['id_asesor'], data['id_tema'], data['fecha_hora']
             ))
         conn.commit()
         return jsonify({"success": True, "message": "Asesoría solicitada con éxito."})
@@ -301,6 +366,36 @@ def api_eliminar_horario(id_horario):
             cursor.callproc('sp_eliminar_horario', (id_horario,))
         conn.commit()
         return jsonify({"success": True})
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        conn.close()
+
+# ==========================================
+# ENDPOINTS PARA LLENADO DINÁMICO (PF02 / PF01)
+# ==========================================
+
+@app.route('/api/public/asesores', methods=['GET'])
+def api_public_asesores():
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cursor:
+            cursor.callproc('sp_listar_asesores')
+            asesores = cursor.fetchall()
+        return jsonify({"success": True, "data": asesores})
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+    finally:
+        conn.close()
+
+@app.route('/api/public/temas', methods=['GET'])
+def api_public_temas():
+    conn = get_db_connection()
+    try:
+        with conn.cursor() as cursor:
+            cursor.callproc('sp_listar_todos_temas')
+            temas = cursor.fetchall()
+        return jsonify({"success": True, "data": temas})
     except Exception as e:
         return jsonify({"success": False, "error": str(e)}), 500
     finally:
